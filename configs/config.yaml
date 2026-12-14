@@ -1,0 +1,67 @@
+project:
+  name: OralTriage-VLM
+  version: 0.1.0
+  description: Zero-Shot Oral Lesion Triage Using Vision-Language Models
+  author: MSc Data Science & AI Student
+
+paths:
+  project_root: .
+  data_root: data
+  raw_data_dir: data/raw
+  processed_data_dir: data/processed
+  outputs_dir: outputs
+  figures_dir: outputs/figures
+  metrics_dir: outputs/metrics
+  predictions_dir: outputs/predictions
+  reports_dir: outputs/reports
+
+training:
+  seed: 42
+  train_fraction: 0.70
+  val_fraction: 0.15
+  test_fraction: 0.15
+  stratify_by_patient: true
+
+models:
+  clip:
+    model_name: openai/clip-vit-base-patch32
+    device: auto
+  biomedclip:
+    model_name: microsoft/BiomedCLIP
+    device: auto
+  resnet:
+    model_name: resnet50
+    freeze_backbone: true
+
+labels:
+  class_order:
+    - Healthy
+    - Variations from Normal
+    - Oral Potentially Malignant Disorders
+    - Oral Cancer
+  default_mapping:
+    Healthy: healthy
+    Variations from Normal: variations_from_normal
+    Oral Potentially Malignant Disorders: opmd
+    Oral Cancer: oral_cancer
+
+dataset:
+  source: Configured four-class folder dataset; alternate binary datasets use explicit format flags
+  base_dir: data/raw
+  class_map:
+    Healthy: healthy
+    Variations from Normal: variations_from_normal
+    Oral Potentially Malignant Disorders: opmd
+    Oral Cancer: oral_cancer
+  expected_image_extensions:
+    - .png
+    - .jpg
+    - .jpeg
+    - .bmp
+    - .tif
+    - .tiff
+
+reporting:
+  save_predictions: true
+  save_metrics: true
+  save_figures: true
